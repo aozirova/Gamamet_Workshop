@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout – TarotCards</title>
+  <meta name="description" content="TarotCards – iOS Tarot App (Abo). Statischer Übungs-Webshop." />
+  <link rel="icon" href="assets/img/logo.jpeg" type="image/jpeg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="header">
+    <div class="container nav" role="navigation" aria-label="Hauptnavigation">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo.jpeg" alt="Logo TarotCards" width="40" height="40" />
+        <span class="name">TarotCards</span>
+      </a>
+      <nav class="menu">
+        <a href="index.html">Start</a>
+<a href="product.html">Produkt</a>
+<a href="pricing.html">Preise</a>
+<a href="checkout.html" aria-current="page">Checkout</a>
+<a href="about.html">About</a>
+
+        <a href="checkout.html" aria-label="Warenkorb öffnen">Warenkorb <span class="badge" id="cartCount" aria-label="Artikel im Warenkorb">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div id="cartLive" class="visually-hidden" aria-live="polite"></div>
+    
+<section class="card">
+  <h1>Checkout</h1>
+  <p class="small">Statisch / gemockt (keine echte Zahlung).</p>
+
+  <div class="notice" aria-live="polite">
+    <strong>Warenkorb:</strong> <span id="cartSummary">—</span>
+  </div>
+
+  <hr />
+
+  <form data-validate novalidate>
+    <div id="formTopError" class="notice" hidden></div>
+    <div id="formSuccess" class="notice success" hidden></div>
+
+    <div class="form-row">
+      <div>
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" data-required="true" aria-describedby="name-err" />
+        <div class="small" id="name-err" aria-live="polite"></div>
+      </div>
+      <div>
+        <label for="email">E‑Mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" data-required="true" aria-describedby="email-err" />
+        <div class="small" id="email-err" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <label for="pay">Zahlungsart (Mock)</label>
+    <select id="pay" name="pay" data-required="true" aria-describedby="pay-err">
+      <option value="">Bitte wählen</option>
+      <option>Kreditkarte</option>
+      <option>PayPal</option>
+      <option>Apple Pay</option>
+    </select>
+    <div class="small" id="pay-err" aria-live="polite"></div>
+
+    <div class="actions">
+      <button class="btn primary" type="submit">Kaufen (Mock)</button>
+      <button class="btn js-clear-cart" type="button">Warenkorb leeren</button>
+    </div>
+  </form>
+</section>
+
+<script>
+(function(){
+  try{
+    const cart = JSON.parse(localStorage.getItem("lt_cart") || "{}");
+    const items = (cart.items || []);
+    const summary = items.length ? items.map(i => (i.plan || "Abo") + " × " + (i.qty||1)).join(", ") : "leer";
+    document.getElementById("cartSummary").textContent = summary;
+  }catch(e){
+    document.getElementById("cartSummary").textContent = "leer";
+  }
+})();
+</script>
+
+
+  </main>
+
+  
+<footer>
+  <div class="container">
+    <div class="footer-links" aria-label="Footer Navigation">
+      <a href="accessibility.html">Barrierefreiheit</a>
+      <a href="copyright.html">Urheberrecht</a>
+      <a href="license.html">Lizenz</a>
+      <a href="privacy.html">Datenschutz</a>
+      <a href="contact.html">Kontakt</a>
+      <a href="impressum.html">Impressum</a>
+    </div>
+    <p class="small">© <span id="year"></span> Gamamet GmbH • Wien, Österreich • Statische Übung, Checkout gemockt.</p>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+  
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie-Hinweis">
+  <p class="small"><strong>Cookies:</strong> nur notwendige Speicherung (Warenkorb). Details: <a href="privacy.html">Datenschutz</a>.</p>
+  <div class="cookie-actions">
+    <button class="btn primary" id="cookieAccept" type="button">OK</button>
+    <button class="btn" id="cookieReject" type="button">Ablehnen</button>
+  </div>
+</div>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

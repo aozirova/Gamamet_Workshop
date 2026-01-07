@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Preise – TarotCards</title>
+  <meta name="description" content="TarotCards – iOS Tarot App (Abo). Statischer Übungs-Webshop." />
+  <link rel="icon" href="assets/img/logo.jpeg" type="image/jpeg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="header">
+    <div class="container nav" role="navigation" aria-label="Hauptnavigation">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo.jpeg" alt="Logo TarotCards" width="40" height="40" />
+        <span class="name">TarotCards</span>
+      </a>
+      <nav class="menu">
+        <a href="index.html">Start</a>
+<a href="product.html">Produkt</a>
+<a href="pricing.html" aria-current="page">Preise</a>
+<a href="checkout.html">Checkout</a>
+<a href="about.html">About</a>
+
+        <a href="checkout.html" aria-label="Warenkorb öffnen">Warenkorb <span class="badge" id="cartCount" aria-label="Artikel im Warenkorb">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div id="cartLive" class="visually-hidden" aria-live="polite"></div>
+    
+<section class="card">
+  <h1>Preise</h1>
+  <p class="small">Abo (Demo-Preise).</p>
+  <hr />
+  <table class="table" aria-label="Preise">
+    <thead><tr><th>Plan</th><th>Preis</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Monat</td><td>€ 4,99</td><td><button class="btn primary js-add" data-plan="Monat" type="button">In Warenkorb</button></td></tr>
+      <tr><td>Jahr</td><td>€ 39,99</td><td><button class="btn primary js-add" data-plan="Jahr" type="button">In Warenkorb</button></td></tr>
+    </tbody>
+  </table>
+  <div class="actions">
+    <a class="btn" href="checkout.html">Zum Checkout</a>
+    <button class="btn js-clear-cart" type="button">Warenkorb leeren</button>
+  </div>
+</section>
+
+  </main>
+
+  
+<footer>
+  <div class="container">
+    <div class="footer-links" aria-label="Footer Navigation">
+      <a href="accessibility.html">Barrierefreiheit</a>
+      <a href="copyright.html">Urheberrecht</a>
+      <a href="license.html">Lizenz</a>
+      <a href="privacy.html">Datenschutz</a>
+      <a href="contact.html">Kontakt</a>
+      <a href="impressum.html">Impressum</a>
+    </div>
+    <p class="small">© <span id="year"></span> Gamamet GmbH • Wien, Österreich • Statische Übung, Checkout gemockt.</p>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+  
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie-Hinweis">
+  <p class="small"><strong>Cookies:</strong> nur notwendige Speicherung (Warenkorb). Details: <a href="privacy.html">Datenschutz</a>.</p>
+  <div class="cookie-actions">
+    <button class="btn primary" id="cookieAccept" type="button">OK</button>
+    <button class="btn" id="cookieReject" type="button">Ablehnen</button>
+  </div>
+</div>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
